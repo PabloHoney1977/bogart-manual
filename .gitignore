@@ -1,0 +1,10 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Node (only used for local test tooling, if any)
+node_modules/
+
+# Local scratch / screenshots
+_*.mjs
+shot-*.png

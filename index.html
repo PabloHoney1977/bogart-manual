@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bagpipes: The Manual — Interactive Edition</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <button class="theme-toggle" type="button" aria-label="Toggle light/dark theme">◐</button>
+
+    <div class="topbar">
+      <button class="menu-btn" type="button" aria-label="Contents & tuning">☰ Contents</button>
+      <span class="loc-section">—</span>
+      <span class="loc-page">—</span>
+    </div>
+
+    <header class="site-header"></header>
+
+    <div class="intro">
+      <p>The complete manual — Lloyd Bogart's own pages — with a play-along engine you can
+      tune to your chanter. Open <strong>Contents</strong> to jump to a section or to set the
+      pitch. Pages with a drill show a <strong>Play along</strong> panel below.</p>
+      <button class="warmup-btn" type="button">▶ Warm up with the scale</button>
+      <div class="warmup-slot"></div>
+    </div>
+
+    <main class="viewer">
+      <button class="nav prev" type="button" aria-label="Previous page">‹</button>
+      <div class="page-wrap">
+        <img class="page-img" alt="" />
+        <p class="zoom-hint">Tap the page to enlarge</p>
+      </div>
+      <button class="nav next" type="button" aria-label="Next page">›</button>
+    </main>
+
+    <div class="page-scrub">
+      <input class="page-range" type="range" min="1" max="123" step="1" value="1"
+             aria-label="Jump to page" />
+    </div>
+
+    <section class="play-slot" hidden></section>
+
+    <footer class="site-footer">
+      <p>
+        Interactive edition of <em>Bagpipes: The Manual</em> by Lloyd M. Bogart (1990),
+        reproduced by written permission of the author. Standalone preview — intended to fold
+        into the LDPD website.
+      </p>
+    </footer>
+
+    <!-- Drawer: contents + tuning -->
+    <div class="scrim" hidden></div>
+    <aside class="drawer" aria-label="Contents and tuning">
+      <div class="drawer-head">
+        <h2>Contents</h2>
+        <button class="drawer-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="tuning-slot"></div>
+      <nav class="toc-list"></nav>
+    </aside>
+
+    <!-- Lightbox -->
+    <div class="lightbox" hidden><img alt="Enlarged page" /></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

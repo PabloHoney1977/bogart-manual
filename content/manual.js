@@ -1,0 +1,86 @@
+// Content model for the interactive edition of Lloyd M. Bogart's
+// "Bagpipes: The Manual" (1990), reproduced by written permission of the author
+// (and at his request). The manual's own pages are the content — presented as
+// images — so the reader sees his exact words, layout, and hand-set notation.
+//
+// The section map below is derived from the page labels printed on each page
+// (each page carries its "Section N-x  Title" header). Start pages are the
+// author's own page order. Refine a start page if a boundary is off by one.
+//
+// EXERCISES maps a page number to one or more playable versions of the drill(s)
+// on that page, so the pitch-adjustable engine can sound them. Encode a page's
+// exercise only from a careful read of that page's notation — never guess.
+
+export const MANUAL_META = {
+  title: 'Bagpipes: The Manual',
+  subtitle: 'World-Class Finger Training for the Piping Enthusiast',
+  author: 'Lloyd M. Bogart',
+  year: 1990,
+  place: 'La Crosse, Wisconsin',
+  permission: 'Reproduced by written permission of the author, at his request.',
+}
+
+export const PAGE_COUNT = 123
+
+/** Path to a page image (1-indexed). */
+export function pagePath(n) {
+  return `pages/page-${String(n).padStart(3, '0')}.jpg`
+}
+
+/**
+ * Table of contents. `startPage` is where each part begins; the reader lists
+ * these and jumps to the page. Titles match the manual's own section names.
+ * @type {{id:string, title:string, startPage:number, note?:string}[]}
+ */
+export const SECTIONS = [
+  { id: 'front', title: 'Cover & Front Matter', startPage: 1 },
+  { id: 'contents', title: 'Contents', startPage: 6 },
+  { id: 's1', title: 'Section 1 — Fundamentals', startPage: 7, note: 'Equipment, naming the fingers, fingering technique, intro to the triad exercises' },
+  { id: 's2', title: 'Section 2 — Right-Hand Triad Exercises', startPage: 15, note: 'Index, then R-1 … R-10' },
+  { id: 's3', title: 'Section 3 — Left-Hand Triad Exercises', startPage: 27, note: 'Index, then L-1 … L-13' },
+  { id: 's4', title: 'Section 4 — Two-Handed Triad Exercises', startPage: 39, note: 'Index, then T-1 … T-15' },
+  { id: 's5', title: 'Section 5 — Embellishments I', startPage: 56, note: 'Gracenotes, doublings, strikes & slurs, the birl, time signatures' },
+  { id: 's6', title: 'Section 6 — Embellishments II', startPage: 92, note: 'The throw on D, shakes, leumluath & grips, the taorluath' },
+  { id: 's7', title: 'Section 7 — Tachum, Cut Notes & Timing', startPage: 107 },
+  { id: 's8', title: 'Section 8 — Beginning with Tunes', startPage: 112, note: 'Amazing Grace · ’Gin I Were a Baron’s Heir · I See Mull' },
+  { id: 'ref', title: 'Quick Reference', startPage: 117 },
+]
+
+/** Which section a given page belongs to (for the reader's location label). */
+export function sectionForPage(n) {
+  let cur = SECTIONS[0]
+  for (const s of SECTIONS) if (n >= s.startPage) cur = s
+  return cur
+}
+
+// ---- Playable exercises, keyed by page number ------------------------------
+//
+// Each entry is one or more exercises the engine can play. `notes` are
+// {note, beats} using names from BASE_NOTES (js/audio.js): Low G, Low A, B, C,
+// D, E, F, High G, High A. `graces` (optional) are gracenote names sounded as a
+// flam before the note — this is how the manual's embellishment drills sound.
+//
+// Coverage is being built out page by page, each read directly from the page's
+// notation and checked before it's added here. Pages without an entry simply
+// show the page image and the global pitch/reference controls.
+
+/** @type {Record<number, {name:string, bpm:number, beatsPerBar:number, notes:Array}[]>} */
+export const EXERCISES = {
+  // Warm-up: the full scale, ascending and descending. (Not a numbered drill —
+  // a play-along warm-up available from the reader's start.)
+  0: [
+    {
+      name: 'Warm-up — the scale, up and down',
+      bpm: 60,
+      beatsPerBar: 4,
+      notes: [
+        { note: 'Low G', beats: 1 }, { note: 'Low A', beats: 1 }, { note: 'B', beats: 1 },
+        { note: 'C', beats: 1 }, { note: 'D', beats: 1 }, { note: 'E', beats: 1 },
+        { note: 'F', beats: 1 }, { note: 'High G', beats: 1 }, { note: 'High A', beats: 2 },
+        { note: 'High G', beats: 1 }, { note: 'F', beats: 1 }, { note: 'E', beats: 1 },
+        { note: 'D', beats: 1 }, { note: 'C', beats: 1 }, { note: 'B', beats: 1 },
+        { note: 'Low A', beats: 1 }, { note: 'Low G', beats: 2 },
+      ],
+    },
+  ],
+}
