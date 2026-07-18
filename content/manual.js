@@ -98,6 +98,13 @@ function twoGrace(note, g1, g2, beats = 1) {
   return { note, beats, graces: [g1, g2] }
 }
 
+// A compound embellishment (throws, shakes, grips, taorluath): a rapid run of
+// gracenotes `gs` flammed before the held principal note. e.g. the throw on D
+// is ['Low G','D','C'] before the final D.
+function movement(note, gs, beats = 1) {
+  return { note, beats, graces: gs }
+}
+
 // A strike ("echo beat"): the note, then the note again with a brief LOWER note
 // in front of it — e.g. the High A strike sounds A' g' A'. Returns two notes.
 function strike(note, low) {
@@ -402,6 +409,69 @@ export const EXERCISES = {
     notes: [
       { note: 'E', beats: 1 }, { note: 'Low A', beats: 1, graces: ['Low A', 'Low G', 'Low A', 'Low G'] },
       { note: 'E', beats: 1 }, { note: 'Low A', beats: 1, graces: ['Low A', 'Low G', 'Low A', 'Low G'] },
+    ],
+  }],
+
+  // Section 6 — Embellishments II (compound movements).
+  // 6-1A: The Throw on D — from a preceding note (E), rapid even g-d-c-D
+  // (close to Low g, open to d, strike D and hold): 'Low G','D','C' before D.
+  93: [{
+    name: '6-1A — The Throw on D (from E)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'E', beats: 1 }, movement('D', ['Low G', 'D', 'C']),
+      { note: 'E', beats: 1 }, movement('D', ['Low G', 'D', 'C']),
+    ],
+  }],
+  // 6-2: The c-Shake on D — usually preceded by D. High g' grace on the brief D,
+  // then strike to c, on the final D (g' d c D). Like the throw but with a High g'
+  // gracenote instead of the Low g.
+  96: [{
+    name: '6-2 — The c-Shake on D (from D)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'D', beats: 1 }, movement('D', ['High G', 'D', 'C']),
+      { note: 'D', beats: 1 }, movement('D', ['High G', 'D', 'C']),
+    ],
+  }],
+  // 6-3: The Low g-Shake on D — alternative to the c-shake: High g' grace, brief
+  // D, then a Low-g slur on the final D (g' d g D).
+  97: [{
+    name: '6-3 — The Low g-Shake on D (from D)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'D', beats: 1 }, movement('D', ['High G', 'D', 'Low G']),
+      { note: 'D', beats: 1 }, movement('D', ['High G', 'D', 'Low G']),
+    ],
+  }],
+  // 6-4: The Shake on B — High g' grace, brief B, Low-g slur, B (g' b g B),
+  // from each preceding note.
+  98: [{
+    name: '6-4 — The Shake on B (from each note)',
+    bpm: 70, beatsPerBar: 2,
+    notes: ['Low A', 'B', 'C', 'D', 'E', 'F'].flatMap((p) => [
+      { note: p, beats: 1 }, movement('B', ['High G', 'B', 'Low G']),
+    ]),
+  }],
+  // 6-5A: The Leumluath — a grip: close to Low g, d then Low g, open to the
+  // following note (g d g X). The grip to E is the "leumluath". Grip = the run
+  // 'Low G','D','Low G' before the following note.
+  99: [{
+    name: '6-5A — The Leumluath (grip to E)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'E', beats: 1 }, movement('E', ['Low G', 'D', 'Low G']),
+      { note: 'E', beats: 1 }, movement('E', ['Low G', 'D', 'Low G']),
+    ],
+  }],
+  // 6-6A: The Taorluath — the basic grip plus an e gracenote on the following
+  // note (g d g e X). Played on Low A, B, C (rarely Low G). Example: to Low A.
+  104: [{
+    name: '6-6A — The Taorluath (to Low A, from E)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'E', beats: 1 }, movement('Low A', ['Low G', 'D', 'Low G', 'E']),
+      { note: 'E', beats: 1 }, movement('Low A', ['Low G', 'D', 'Low G', 'E']),
     ],
   }],
 }
