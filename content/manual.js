@@ -356,4 +356,52 @@ export const EXERCISES = {
       ],
     },
   ],
+  // 5-12/5-13/5-14: Half-doubling and Doubling of B, C, Low G — all use the g-d
+  // order (High g' + d gracenotes), per Section 5-10 and confirmed on the B page.
+  84: [
+    { name: '5-12 — Half-doubling of B', bpm: 70, beatsPerBar: 2,
+      notes: ['Low A', 'C', 'D'].flatMap((p) => [{ note: p, beats: 1 }, halfDoubling('B', 'D')]) },
+    { name: '5-12 — Doubling of B', bpm: 70, beatsPerBar: 2,
+      notes: ['Low A', 'C', 'D'].flatMap((p) => [{ note: p, beats: 1 }, doubling('B', 'High G', 'D')]) },
+  ],
+  85: [
+    { name: '5-13 — Half-doubling of C', bpm: 70, beatsPerBar: 2,
+      notes: ['Low A', 'B', 'D'].flatMap((p) => [{ note: p, beats: 1 }, halfDoubling('C', 'D')]) },
+    { name: '5-13 — Doubling of C', bpm: 70, beatsPerBar: 2,
+      notes: ['Low A', 'B', 'D'].flatMap((p) => [{ note: p, beats: 1 }, doubling('C', 'High G', 'D')]) },
+  ],
+  86: [
+    { name: '5-14 — Half-doubling of Low G', bpm: 70, beatsPerBar: 2,
+      notes: ['Low A', 'B', 'C'].flatMap((p) => [{ note: p, beats: 1 }, halfDoubling('Low G', 'D')]) },
+    { name: '5-14 — Doubling of Low G', bpm: 70, beatsPerBar: 2,
+      notes: ['Low A', 'B', 'C'].flatMap((p) => [{ note: p, beats: 1 }, doubling('Low G', 'High G', 'D')]) },
+  ],
+  // 5-15: Doubling of D — High g' grace on brief d, then e grace on final D
+  // (g-e order, since D can't take a d gracenote).
+  87: [{
+    name: '5-15 — Doubling of D (from each note)',
+    bpm: 70, beatsPerBar: 2,
+    notes: ['Low A', 'B', 'C', 'E', 'F'].flatMap((p) => [{ note: p, beats: 1 }, doubling('D', 'High G', 'E')]),
+  }],
+  // 5-16: the High a' gracenote — used when the preceding note is High G' (so a
+  // High g' gracenote can't be played): play High G', then the high-a' grace on
+  // the following note. (The page also shows "thumb" doublings as a variant.)
+  88: [{
+    name: "5-16 — The High a' gracenote (from High G')",
+    bpm: 70, beatsPerBar: 2,
+    notes: ['F', 'E', 'D', 'C', 'B', 'Low A', 'Low G', 'High G'].flatMap((p) => [
+      { note: 'High G', beats: 1 }, { note: p, beats: 1, graces: ['High A'] },
+    ]),
+  }],
+  // 5-17: The Birl — always on Low A, usually from a higher note (E here). In
+  // rapid even time: Low A, Low G, Low A, Low G, then the held final Low A
+  // (a g a g A). Modeled as the four rapid notes flamming into the held Low A.
+  89: [{
+    name: '5-17A — The Birl (from E)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'E', beats: 1 }, { note: 'Low A', beats: 1, graces: ['Low A', 'Low G', 'Low A', 'Low G'] },
+      { note: 'E', beats: 1 }, { note: 'Low A', beats: 1, graces: ['Low A', 'Low G', 'Low A', 'Low G'] },
+    ],
+  }],
 }
