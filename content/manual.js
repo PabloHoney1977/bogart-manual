@@ -78,6 +78,20 @@ function graceEach(principals, g) {
   return principals.map((note) => ({ note, beats: 1, graces: [g] }))
 }
 
+// A doubling as the manual constructs it: two gracenotes on the same note —
+// sounded as grace, (brief) note, grace, note. `g1`/`g2` are the two gracenote
+// pitches named on that doubling's page (e.g. doubling of F = two High g').
+function doubling(note, g1, g2, beats = 1) {
+  return { note, beats, graces: [g1, note, g2] }
+}
+
+// A half-doubling: the doubling without its first gracenote — (brief) note,
+// gracenote g2, note. Used after a higher note (e.g. half-doubling of F after
+// High G'/High A').
+function halfDoubling(note, g2, beats = 1) {
+  return { note, beats, graces: [note, g2] }
+}
+
 /** @type {Record<number, {name:string, bpm:number, beatsPerBar:number, notes:Array}[]>} */
 export const EXERCISES = {
   // Warm-up: the full scale, ascending and descending. (Not a numbered drill —
@@ -163,5 +177,43 @@ export const EXERCISES = {
     name: '5-3 — e gracenote on the Low A / B triad',
     bpm: 70, beatsPerBar: 3,
     notes: graceEach(['Low A', 'B', 'Low A', 'B', 'Low A', 'B', 'Low A', 'B', 'Low A', 'B', 'Low A', 'B'], 'E'),
+  }],
+  // 5-4A: Doubling of F — two High g' gracenotes on F (g'fg'F). Mastery drill:
+  // each lower note followed by the doubling of F.
+  66: [{
+    name: '5-4A — Doubling of F (from each lower note)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'Low A', beats: 1 }, doubling('F', 'High G', 'High G'),
+      { note: 'B', beats: 1 }, doubling('F', 'High G', 'High G'),
+      { note: 'C', beats: 1 }, doubling('F', 'High G', 'High G'),
+      { note: 'D', beats: 1 }, doubling('F', 'High G', 'High G'),
+      { note: 'E', beats: 1 }, doubling('F', 'High G', 'High G'),
+      { note: 'Low G', beats: 1 }, doubling('F', 'High G', 'High G'),
+    ],
+  }],
+  // 5-4B: Half-doubling of F — the doubling without its first gracenote, played
+  // after High G' or High A' (brief f, then High g' on the final F).
+  67: [{
+    name: '5-4B — Half-doubling of F (after High G, High A)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'High G', beats: 1 }, halfDoubling('F', 'High G'),
+      { note: 'High A', beats: 1 }, halfDoubling('F', 'High G'),
+    ],
+  }],
+  // 5-5A: Doubling of E — High g' grace, brief e, f grace, E (g'efE). Mastery
+  // drill: each lower note followed by the doubling of E.
+  68: [{
+    name: '5-5A — Doubling of E (from each lower note)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'Low A', beats: 1 }, doubling('E', 'High G', 'F'),
+      { note: 'B', beats: 1 }, doubling('E', 'High G', 'F'),
+      { note: 'C', beats: 1 }, doubling('E', 'High G', 'F'),
+      { note: 'D', beats: 1 }, doubling('E', 'High G', 'F'),
+      { note: 'E', beats: 1 }, doubling('E', 'High G', 'F'),
+      { note: 'Low G', beats: 1 }, doubling('E', 'High G', 'F'),
+    ],
   }],
 }
