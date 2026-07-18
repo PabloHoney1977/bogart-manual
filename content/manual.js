@@ -325,4 +325,35 @@ export const EXERCISES = {
       { note: 'Low G', beats: 1 }, twoGrace('High G', 'High G', 'F'),
     ],
   }],
+  // 5-9 (pp77-80): explanatory pages on time signatures (no new drill).
+  // 5-10: g'-d-e gracenote sequence practised on Low A, B, C, Low G.
+  81: [{
+    name: "5-10 — g'-d-e gracenote exercise (Low A, B, C, Low G)",
+    bpm: 70, beatsPerBar: 3,
+    notes: ['Low A', 'B', 'C', 'Low G'].flatMap((n) => [
+      { note: n, beats: 1, graces: ['High G'] },
+      { note: n, beats: 1, graces: ['D'] },
+      { note: n, beats: 1, graces: ['E'] },
+    ]),
+  }],
+  // 5-11A: Half-doubling of Low A (brief Low A, d grace, Low A) and Doubling of
+  // Low A (g' grace added first: g' a d A), shown from B. Uses the g-d order.
+  82: [
+    {
+      name: '5-11A — Half-doubling of Low A (from B)',
+      bpm: 70, beatsPerBar: 2,
+      notes: [
+        { note: 'B', beats: 1 }, halfDoubling('Low A', 'D'),
+        { note: 'B', beats: 1 }, halfDoubling('Low A', 'D'),
+      ],
+    },
+    {
+      name: '5-11A — Doubling of Low A (from B)',
+      bpm: 70, beatsPerBar: 2,
+      notes: [
+        { note: 'B', beats: 1 }, doubling('Low A', 'High G', 'D'),
+        { note: 'B', beats: 1 }, doubling('Low A', 'High G', 'D'),
+      ],
+    },
+  ],
 }
