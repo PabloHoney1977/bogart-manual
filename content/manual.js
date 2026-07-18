@@ -474,4 +474,16 @@ export const EXERCISES = {
       { note: 'E', beats: 1 }, movement('Low A', ['Low G', 'D', 'Low G', 'E']),
     ],
   }],
+  // Section 7. 7A: The Tachum — High g' on the first note, then a d gracenote AS
+  // you cut down to a second, lower, longer note. The exercise's exact pitches
+  // aren't cleanly legible in the photo, so this is a REPRESENTATIVE of the
+  // movement (B->Low A, C->Low A) — verify against the page.
+  107: [{
+    name: '7A — The Tachum (representative — verify pitches)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'B', beats: 1, graces: ['High G'] }, { note: 'Low A', beats: 1, graces: ['D'] },
+      { note: 'C', beats: 1, graces: ['High G'] }, { note: 'Low A', beats: 1, graces: ['D'] },
+    ],
+  }],
 }
