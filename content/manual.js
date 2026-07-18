@@ -92,6 +92,18 @@ function halfDoubling(note, g2, beats = 1) {
   return { note, beats, graces: [note, g2] }
 }
 
+// A strike ("echo beat"): the note, then the note again with a brief LOWER note
+// in front of it — e.g. the High A strike sounds A' g' A'. Returns two notes.
+function strike(note, low) {
+  return [{ note, beats: 1 }, { note, beats: 1, graces: [low] }]
+}
+
+// A slur: from `from`, briefly down to `low`, then up to `to` — e.g. the High A
+// slur sounds A' f G'. Returns two notes.
+function slur(from, low, to) {
+  return [{ note: from, beats: 1 }, { note: to, beats: 1, graces: [low] }]
+}
+
 /** @type {Record<number, {name:string, bpm:number, beatsPerBar:number, notes:Array}[]>} */
 export const EXERCISES = {
   // Warm-up: the full scale, ascending and descending. (Not a numbered drill —
@@ -216,4 +228,37 @@ export const EXERCISES = {
       { note: 'Low G', beats: 1 }, doubling('E', 'High G', 'F'),
     ],
   }],
+  // 5-5B: Doubling of E after F. Mastery drill: alternating doublings of E and F.
+  69: [{
+    name: '5-5B — Alternating doublings of E and F',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      doubling('E', 'High G', 'F'), doubling('F', 'High G', 'High G'),
+      doubling('E', 'High G', 'F'), doubling('F', 'High G', 'High G'),
+      doubling('E', 'High G', 'F'), doubling('F', 'High G', 'High G'),
+    ],
+  }],
+  // 5-5C: Half-doubling of E (doubling without the first gracenote), after High G/High A.
+  70: [{
+    name: '5-5C — Half-doubling of E (after High G, High A)',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'High G', beats: 1 }, halfDoubling('E', 'F'),
+      { note: 'High A', beats: 1 }, halfDoubling('E', 'F'),
+    ],
+  }],
+  // 5-6A: Strikes and Slurs. A strike is a brief LOWER note (echo beat); a slur
+  // drops briefly to a lower note then opens up. Examples shown on the page.
+  71: [
+    {
+      name: '5-6A — The "Strike" (High A: A g A)',
+      bpm: 70, beatsPerBar: 2,
+      notes: [...strike('High A', 'High G'), ...strike('High A', 'High G')],
+    },
+    {
+      name: '5-6A — The "Slur" (High A to High G: A f G)',
+      bpm: 70, beatsPerBar: 2,
+      notes: [...slur('High A', 'F', 'High G'), ...slur('High A', 'F', 'High G')],
+    },
+  ],
 }
