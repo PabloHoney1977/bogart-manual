@@ -37,7 +37,7 @@ export const SECTIONS = [
   { id: 'contents', title: 'Contents', startPage: 6 },
   { id: 's1', title: 'Section 1 — Fundamentals', startPage: 7, note: 'Equipment, naming the fingers, fingering technique, intro to the triad exercises' },
   { id: 's2', title: 'Section 2 — Right-Hand Triad Exercises', startPage: 15, note: 'Index, then R-1 … R-10' },
-  { id: 's3', title: 'Section 3 — Left-Hand Triad Exercises', startPage: 27, note: 'Index, then L-1 … L-13' },
+  { id: 's3', title: 'Section 3 — Left-Hand Triad Exercises', startPage: 27, note: 'Index, then L-1 … L-10' },
   { id: 's4', title: 'Section 4 — Two-Handed Triad Exercises', startPage: 39, note: 'Index, then T-1 … T-15' },
   { id: 's5', title: 'Section 5 — Embellishments I', startPage: 56, note: 'Gracenotes, doublings, strikes & slurs, the birl, time signatures' },
   { id: 's6', title: 'Section 6 — Embellishments II', startPage: 92, note: 'The throw on D, shakes, leumluath & grips, the taorluath' },
@@ -104,4 +104,17 @@ export const EXERCISES = {
   24: [{ name: 'R-8 — B to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('B', 'Low G') }],
   25: [{ name: 'R-9 — C to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('C', 'Low G') }],
   26: [{ name: 'R-10 — D to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('D', 'Low G') }],
+
+  // Section 3 — Left-Hand (top-hand) Triad Exercises. Note pairs from the
+  // Section 3 index (page 28); High G'/High A' map to High G / High A.
+  29: [{ name: 'L-1 — Low A to E, and back', bpm: 80, beatsPerBar: 3, notes: triad('Low A', 'E') }],
+  30: [{ name: 'L-2 — Low A to F, and back', bpm: 80, beatsPerBar: 3, notes: triad('Low A', 'F') }],
+  31: [{ name: 'L-3 — Low A to High G, and back', bpm: 80, beatsPerBar: 3, notes: triad('Low A', 'High G') }],
+  32: [{ name: 'L-4 — Low A to High A, and back', bpm: 80, beatsPerBar: 3, notes: triad('Low A', 'High A') }],
+  33: [{ name: 'L-5 — E to F, and back', bpm: 80, beatsPerBar: 3, notes: triad('E', 'F') }],
+  34: [{ name: 'L-6 — E to High G, and back', bpm: 80, beatsPerBar: 3, notes: triad('E', 'High G') }],
+  35: [{ name: 'L-7 — E to High A, and back', bpm: 80, beatsPerBar: 3, notes: triad('E', 'High A') }],
+  36: [{ name: 'L-8 — F to High G, and back', bpm: 80, beatsPerBar: 3, notes: triad('F', 'High G') }],
+  37: [{ name: 'L-9 — F to High A, and back', bpm: 80, beatsPerBar: 3, notes: triad('F', 'High A') }],
+  38: [{ name: 'L-10 — High G to High A, and back', bpm: 80, beatsPerBar: 3, notes: triad('High G', 'High A') }],
 }
