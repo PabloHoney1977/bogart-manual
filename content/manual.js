@@ -64,6 +64,14 @@ export function sectionForPage(n) {
 // notation and checked before it's added here. Pages without an entry simply
 // show the page image and the global pitch/reference controls.
 
+// A 6/8 "TRIAD" drill (the format of every numbered triad exercise in
+// Sections 2-4): alternate the two notes of one transition — "a b a | b a b" —
+// two bars, played slowly, then repeated. Read off the R-1 and R-7 pages.
+function triad(a, b) {
+  const bar = [a, b, a, b, a, b]
+  return [...bar, ...bar].map((note) => ({ note, beats: 1 }))
+}
+
 /** @type {Record<number, {name:string, bpm:number, beatsPerBar:number, notes:Array}[]>} */
 export const EXERCISES = {
   // Warm-up: the full scale, ascending and descending. (Not a numbered drill —
@@ -83,4 +91,17 @@ export const EXERCISES = {
       ],
     },
   ],
+
+  // Section 2 — Right-Hand (bottom-hand) Triad Exercises. Note pairs are from
+  // the Section 2 index (page 16); each drill starts on the first note listed.
+  17: [{ name: 'R-1 — Low A to B, and back', bpm: 80, beatsPerBar: 3, notes: triad('Low A', 'B') }],
+  18: [{ name: 'R-2 — Low A to C, and back', bpm: 80, beatsPerBar: 3, notes: triad('Low A', 'C') }],
+  19: [{ name: 'R-3 — Low A to D, and back', bpm: 80, beatsPerBar: 3, notes: triad('Low A', 'D') }],
+  20: [{ name: 'R-4 — B to C, and back', bpm: 80, beatsPerBar: 3, notes: triad('B', 'C') }],
+  21: [{ name: 'R-5 — B to D, and back', bpm: 80, beatsPerBar: 3, notes: triad('B', 'D') }],
+  22: [{ name: 'R-6 — C to D, and back', bpm: 80, beatsPerBar: 3, notes: triad('C', 'D') }],
+  23: [{ name: 'R-7 — Low A to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('Low A', 'Low G') }],
+  24: [{ name: 'R-8 — B to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('B', 'Low G') }],
+  25: [{ name: 'R-9 — C to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('C', 'Low G') }],
+  26: [{ name: 'R-10 — D to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('D', 'Low G') }],
 }
