@@ -92,6 +92,12 @@ function halfDoubling(note, g2, beats = 1) {
   return { note, beats, graces: [note, g2] }
 }
 
+// The High A'/High G' doublings are exceptions to the usual form: the note is
+// preceded by two brief gracenotes g1,g2 (e.g. High A' doubling sounds a' g' A').
+function twoGrace(note, g1, g2, beats = 1) {
+  return { note, beats, graces: [g1, g2] }
+}
+
 // A strike ("echo beat"): the note, then the note again with a brief LOWER note
 // in front of it — e.g. the High A strike sounds A' g' A'. Returns two notes.
 function strike(note, low) {
@@ -261,4 +267,62 @@ export const EXERCISES = {
       notes: [...slur('High A', 'F', 'High G'), ...slur('High A', 'F', 'High G')],
     },
   ],
+  // 5-6B: Strikes on High G (G' f G'), F (F e F), and E (E a E, a = Low A).
+  72: [{
+    name: '5-6B — Strikes on High G, F, E',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      ...strike('High G', 'F'), ...strike('F', 'E'), ...strike('E', 'Low A'),
+      ...strike('High G', 'F'), ...strike('F', 'E'), ...strike('E', 'Low A'),
+    ],
+  }],
+  // 5-6C: D strike (D c D), Low-g slur on D (D g D), Low-g slur on C (C g C).
+  73: [{
+    name: '5-6C — D strike, Low-g slur on D and C',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      ...strike('D', 'C'), ...strike('D', 'Low G'), ...strike('C', 'Low G'),
+      ...strike('D', 'C'), ...strike('D', 'Low G'), ...strike('C', 'Low G'),
+    ],
+  }],
+  // 5-6D: Low-g slur on B (B g B) and on Low A (A g A).
+  74: [{
+    name: '5-6D — Low-g slur on B and Low A',
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      ...strike('B', 'Low G'), ...strike('Low A', 'Low G'),
+      ...strike('B', 'Low G'), ...strike('Low A', 'Low G'),
+    ],
+  }],
+  // 5-7: Doubling of High A' (exception) — brief High A', strike (High G),
+  // High A' (a' g' A'), from each lower note.
+  75: [{
+    name: "5-7 — Doubling of High A' (from each lower note)",
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'Low A', beats: 1 }, twoGrace('High A', 'High A', 'High G'),
+      { note: 'B', beats: 1 }, twoGrace('High A', 'High A', 'High G'),
+      { note: 'C', beats: 1 }, twoGrace('High A', 'High A', 'High G'),
+      { note: 'D', beats: 1 }, twoGrace('High A', 'High A', 'High G'),
+      { note: 'E', beats: 1 }, twoGrace('High A', 'High A', 'High G'),
+      { note: 'F', beats: 1 }, twoGrace('High A', 'High A', 'High G'),
+      { note: 'High G', beats: 1 }, twoGrace('High A', 'High A', 'High G'),
+      { note: 'Low G', beats: 1 }, twoGrace('High A', 'High A', 'High G'),
+    ],
+  }],
+  // 5-8: Doubling of High G' (exception) — brief High G', strike (brief f),
+  // High G' (g' f G'), from each lower note.
+  76: [{
+    name: "5-8 — Doubling of High G' (from each lower note)",
+    bpm: 70, beatsPerBar: 2,
+    notes: [
+      { note: 'Low A', beats: 1 }, twoGrace('High G', 'High G', 'F'),
+      { note: 'B', beats: 1 }, twoGrace('High G', 'High G', 'F'),
+      { note: 'C', beats: 1 }, twoGrace('High G', 'High G', 'F'),
+      { note: 'D', beats: 1 }, twoGrace('High G', 'High G', 'F'),
+      { note: 'E', beats: 1 }, twoGrace('High G', 'High G', 'F'),
+      { note: 'F', beats: 1 }, twoGrace('High G', 'High G', 'F'),
+      { note: 'Low G', beats: 1 }, twoGrace('High G', 'High G', 'F'),
+    ],
+  }],
 }
