@@ -72,6 +72,12 @@ function triad(a, b) {
   return [...bar, ...bar].map((note) => ({ note, beats: 1 }))
 }
 
+// Gracenote drill: sound each principal note in `principals` with a leading
+// gracenote `g` (a single-gracenote embellishment, per Section 5-1..5-3).
+function graceEach(principals, g) {
+  return principals.map((note) => ({ note, beats: 1, graces: [g] }))
+}
+
 /** @type {Record<number, {name:string, bpm:number, beatsPerBar:number, notes:Array}[]>} */
 export const EXERCISES = {
   // Warm-up: the full scale, ascending and descending. (Not a numbered drill —
@@ -136,4 +142,26 @@ export const EXERCISES = {
   54: [{ name: 'T-14 — F to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('F', 'Low G') }],
   55: [{ name: 'T-15 — High G to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('High G', 'Low G') }],
   56: [{ name: 'T-16 — High A to Low G, and back', bpm: 80, beatsPerBar: 3, notes: triad('High A', 'Low G') }],
+
+  // Section 5 — Embellishments I. Single-gracenote drills (read from the pages;
+  // underlined letters on the page denote low notes). The engine sounds the
+  // gracenote as a quick flam before each principal note.
+  // 5-1A: the High g' gracenote on notes lower than F (Low A, B, C, D, E, Low G).
+  60: [{
+    name: "5-1A — High g' gracenote on Low A, B, C, D, E, Low G",
+    bpm: 70, beatsPerBar: 2,
+    notes: graceEach(['Low A', 'Low A', 'B', 'B', 'C', 'C', 'D', 'D', 'E', 'E', 'Low G', 'Low G'], 'High G'),
+  }],
+  // 5-2A: the d gracenote on B, Low A, Low G.
+  63: [{
+    name: '5-2A — d gracenote on Low A, B, Low A, Low G',
+    bpm: 70, beatsPerBar: 2,
+    notes: graceEach(['Low A', 'Low A', 'B', 'B', 'Low A', 'Low A', 'Low G', 'Low G'], 'D'),
+  }],
+  // 5-3: the e gracenote (shown on the Low A / B triad).
+  65: [{
+    name: '5-3 — e gracenote on the Low A / B triad',
+    bpm: 70, beatsPerBar: 3,
+    notes: graceEach(['Low A', 'B', 'Low A', 'B', 'Low A', 'B', 'Low A', 'B', 'Low A', 'B', 'Low A', 'B'], 'E'),
+  }],
 }
